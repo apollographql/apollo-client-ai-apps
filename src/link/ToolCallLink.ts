@@ -32,12 +32,7 @@ export class ToolCallLink extends ApolloLink {
   request(operation: ApolloLink.Operation) {
     const client = getPrivateAccess(operation.client);
 
-    return from(
-      client.appManager.executeQuery({
-        query: operation.query,
-        variables: operation.variables,
-      })
-    );
+    return from(client.appManager.executeOperation(operation));
   }
 }
 

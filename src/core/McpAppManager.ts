@@ -4,10 +4,10 @@ import {
 } from "@modelcontextprotocol/ext-apps";
 import type { CallToolResult } from "@modelcontextprotocol/sdk/types.js";
 import type { ApplicationManifest } from "../types/application-manifest.js";
-import type { FormattedExecutionResult } from "graphql";
-import type { DocumentNode, OperationVariables } from "@apollo/client";
+import { OperationTypeNode, type FormattedExecutionResult } from "graphql";
+import type { ApolloLink } from "@apollo/client";
 import { print } from "@apollo/client/utilities";
-import { cacheAsync } from "../utilities/index.js";
+import { cacheAsync, invariant } from "../utilities/index.js";
 import type { ApolloMcpServerApps } from "./types.js";
 
 type ExecuteQueryCallToolResult = Omit<CallToolResult, "structuredContent"> & {
@@ -86,15 +86,24 @@ export class McpAppManager {
     return this.app.close();
   }
 
-  async executeQuery({
+  async executeOperation({
     query,
     variables,
-  }: {
-    query: DocumentNode;
-    variables: OperationVariables | undefined;
-  }) {
+    operationType,
+    operationName,
+  }: ApolloLink.Operation) {
+    operationName ??= "(anonymous)";
+
+    invariant(
+      operationType !== OperationTypeNode.SUBSCRIPTION,
+      `Subscriptions are not supported and cannot be executed. Tried to execute ${operationName}.`
+    );
+
     const result = (await this.app.callServerTool({
-      name: "execute",
+      name:
+        operationType === OperationTypeNode.MUTATION ?
+          "execute_mutation"
+        : "execute_query",
       arguments: { query: print(query), variables },
     })) as ExecuteQueryCallToolResult;
 
