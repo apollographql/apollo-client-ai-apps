@@ -1,3 +1,5 @@
+# @apollo/client-ai-apps
+
 ## 0.7.5 (2026-05-29)
 
 ### Fixes

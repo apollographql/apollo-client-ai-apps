@@ -15,7 +15,8 @@
   "license": "MIT",
   "description": "An Apollo Client integration for building MCP Apps",
   "publishConfig": {
-    "access": "public"
+    "access": "public",
+    "provenance": true
   },
   "repository": {
     "url": "https://github.com/apollographql/apollo-client-ai-apps"
@@ -97,7 +98,10 @@
     "copy-ts-configs": "copyfiles -u 1 \"src/tsconfig/*/tsconfig.json\" dist",
     "clean": "rimraf dist *.tgz",
     "test": "vitest",
-    "changeset": "knope document-change",
+    "changeset": "changeset",
+    "changeset-check": "changeset status --verbose --since=origin/main",
+    "changeset-version": "changeset version && npm i --package-lock-only",
+    "changeset-publish": "npm run build && PATH=\"$PWD/scripts/changesets/wrap-staged:$PATH\" changeset publish",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "typecheck": "tsc -b --emitDeclarationOnly",
@@ -106,6 +110,8 @@
   "devDependencies": {
     "@apollo/client": "^4.2.0",
     "@arethetypeswrong/cli": "^0.18.2",
+    "@changesets/changelog-github": "^2.0.1",
+    "@changesets/cli": "^3.1.0",
     "@modelcontextprotocol/ext-apps": "^1.0.1",
     "@testing-library/jest-dom": "^6.9.1",
     "@testing-library/react": "^16.3.0",
