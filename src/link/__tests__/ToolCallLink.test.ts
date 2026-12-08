@@ -1,4 +1,4 @@
-import { expect, test } from "vitest";
+import { expect, test, vi } from "vitest";
 import { gql, InMemoryCache } from "@apollo/client";
 import { execute } from "@apollo/client/link";
 import {
@@ -35,7 +35,7 @@ eachHostEnv((setupHost, ApolloClient) => {
     host.sendToolInput(params.toolInput);
     host.sendToolResult(params.toolResult);
 
-    host.mockToolCall("execute", () => ({
+    host.mockToolCall("execute_query", () => ({
       structuredContent: {},
       _meta: {
         structuredContent: { data: { greeting: "Hello, private world" } },
@@ -79,7 +79,7 @@ eachHostEnv((setupHost, ApolloClient) => {
     host.sendToolInput(params.toolInput);
     host.sendToolResult(params.toolResult);
 
-    host.mockToolCall("execute", () => ({
+    host.mockToolCall("execute_query", () => ({
       structuredContent: {
         data: { greeting: "Hello, world" },
       },
@@ -95,5 +95,48 @@ eachHostEnv((setupHost, ApolloClient) => {
     });
 
     await expect(stream).toComplete();
+  });
+
+  test("calls execute_mutation tool for mutations", async () => {
+    using _ = spyOnConsole("debug");
+    const query = gql`
+      mutation SayHello {
+        sayHello
+      }
+    `;
+
+    const client = new ApolloClient({
+      cache: new InMemoryCache(),
+      manifest: mockApplicationManifest(),
+    });
+
+    using env = await setupHost({
+      client,
+      toolCall: {
+        name: "GetProduct",
+        result: { structuredContent: { result: { data: { product: null } } } },
+      },
+    });
+    const { host, params } = env;
+
+    host.sendToolInput(params.toolInput);
+    host.sendToolResult(params.toolResult);
+
+    const executeQuery = vi.fn();
+    const executeMutation = vi.fn(() => ({
+      structuredContent: { data: { sayHello: "Hello!" } },
+    }));
+    host.mockToolCall("execute_query", executeQuery);
+    host.mockToolCall("execute_mutation", executeMutation);
+
+    await client.connect();
+
+    const observable = execute(new ToolCallLink(), { query }, { client });
+    const stream = new ObservableStream(observable);
+
+    await expect(stream).toEmitValue({ data: { sayHello: "Hello!" } });
+    await expect(stream).toComplete();
+    expect(executeMutation).toHaveBeenCalledTimes(1);
+    expect(executeQuery).not.toHaveBeenCalled();
   });
 });

@@ -41,7 +41,7 @@ describe("Client Basics", () => {
 
     await client.connect();
 
-    host.mockToolCall("execute", () => ({
+    host.mockToolCall("execute_query", () => ({
       content: [],
       structuredContent: {
         data: {
@@ -124,7 +124,7 @@ test("merges _meta.structuredContent into result for @private fields", async () 
     structuredContent: {},
   });
 
-  host.mockToolCall("execute", () => ({
+  host.mockToolCall("execute_query", () => ({
     content: [],
     structuredContent: {},
     _meta: {
@@ -873,7 +873,7 @@ describe("custom links", () => {
       structuredContent: {},
     });
 
-    host.mockToolCall("execute", () => ({
+    host.mockToolCall("execute_query", () => ({
       content: [],
       structuredContent: {
         data: {
@@ -1008,7 +1008,7 @@ test("serves tool result data on network-only query without calling execute tool
   using _host = host;
 
   const execute = vi.fn();
-  host.mockToolCall("execute", execute);
+  host.mockToolCall("execute_query", execute);
 
   host.sendToolResult({ structuredContent: { result: { data } } });
   host.sendToolInput({ arguments: { id: "1" } });
@@ -1042,7 +1042,7 @@ test("calls execute tool on second network-only query after hydration is consume
   const { client, host } = await setup({ query });
   using _host = host;
 
-  host.mockToolCall("execute", () => ({
+  host.mockToolCall("execute_query", () => ({
     structuredContent: {
       data: {
         product: { id: "1", title: "Updated Pen", __typename: "Product" },
@@ -1100,7 +1100,7 @@ test("serves tool result data on cache-and-network query without calling execute
   using _host = host;
 
   const execute = vi.fn();
-  host.mockToolCall("execute", execute);
+  host.mockToolCall("execute_query", execute);
 
   host.sendToolResult({
     structuredContent: {
@@ -1160,7 +1160,7 @@ test("serves tool result data on no-cache query without calling execute tool and
   using _host = host;
 
   const execute = vi.fn();
-  host.mockToolCall("execute", execute);
+  host.mockToolCall("execute_query", execute);
 
   host.sendToolInput({ arguments: { id: "1" } });
   host.sendToolResult({ structuredContent: { result: { data } } });
@@ -1196,7 +1196,7 @@ test("hydrates prefetch query with network-only fetch policy", async () => {
   using _host = host;
 
   const execute = vi.fn();
-  host.mockToolCall("execute", execute);
+  host.mockToolCall("execute_query", execute);
 
   host.sendToolResult({
     structuredContent: {
@@ -1257,7 +1257,7 @@ test("serves hydrated query from tool result while other network-only queries ca
       data: { cart: { id: "1", __typename: "Cart" } },
     },
   }));
-  host.mockToolCall("execute", execute);
+  host.mockToolCall("execute_query", execute);
 
   host.sendToolResult({
     structuredContent: {
@@ -1335,7 +1335,7 @@ test("serves hydrated query after tool result while earlier-queued non-matching 
       data: { cart: { id: "1", __typename: "Cart" } },
     },
   }));
-  host.mockToolCall("execute", execute);
+  host.mockToolCall("execute_query", execute);
 
   const connectPromise = client.connect();
 
