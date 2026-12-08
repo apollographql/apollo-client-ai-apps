@@ -7,7 +7,6 @@
     "outDir": "./dist",
     "inlineSources": true,
     "sourceMap": true,
-    "declaration": true,
-    "declarationMap": true
+    "declaration": true
   }
 }

@@ -21,6 +21,10 @@
   "repository": {
     "url": "https://github.com/apollographql/apollo-client-ai-apps"
   },
+  "files": [
+    "dist",
+    "CHANGELOG.md"
+  ],
   "type": "module",
   "main": "dist/index.js",
   "module": "dist/index.js",
