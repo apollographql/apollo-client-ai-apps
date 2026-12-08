@@ -1,7 +1,7 @@
 {
   "$schema": "https://www.schemastore.org/package.json",
   "name": "@apollo/client-ai-apps",
-  "version": "0.8.0",
+  "version": "0.8.1",
   "keywords": [
     "apollo",
     "graphql",

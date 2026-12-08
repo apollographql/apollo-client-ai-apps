@@ -1,5 +1,11 @@
 # @apollo/client-ai-apps
 
+## 0.8.1
+
+### Patch Changes
+
+- [#113](https://github.com/apollographql/apollo-client-ai-apps/pull/113) [`0359417`](https://github.com/apollographql/apollo-client-ai-apps/commit/0359417b9129298890a06f58c00382a685c2d285) Thanks [@jerelmiller](https://github.com/jerelmiller)! - Remove unnecessary files from the published package.
+
 ## 0.8.0
 
 ### Minor Changes
