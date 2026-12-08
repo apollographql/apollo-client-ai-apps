@@ -1,5 +1,14 @@
 # @apollo/client-ai-apps
 
+## 0.8.0
+
+### Minor Changes
+
+- [#110](https://github.com/apollographql/apollo-client-ai-apps/pull/110) [`3388eaa`](https://github.com/apollographql/apollo-client-ai-apps/commit/3388eaa10115086fa9837ce37dd067ac7728c88a) Thanks [@jerelmiller](https://github.com/jerelmiller)! - Execute queries through the `execute_query` tool and mutations through the `execute_mutation` tool instead of the `execute` tool.
+
+  > [!IMPORTANT]
+  > This release requires Apollo MCP Server version v2.4.0.
+
 ## 0.7.5 (2026-05-29)
 
 ### Fixes
